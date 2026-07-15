@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(try { node -v } catch { \"node missing\" }; try { npm -v } catch { \"npm missing\" }; try { \\(Get-Command node\\).Source } catch {})",
+      "PowerShell(try { winget --version } catch { \"winget missing\" }; \"---\"; Test-Path \"C:\\\\Program Files\\\\nodejs\"; Test-Path \"$env:APPDATA\\\\nvm\"; try { \\(Get-Command winget\\).Source } catch { \"no winget cmd\" })",
+      "PowerShell(winget install OpenJS.NodeJS.LTS --accept-source-agreements --accept-package-agreements --silent)",
+      "PowerShell($env:Path = [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"Machine\"\\) + \";\" + [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"User\"\\); node -v; npm -v)",
+      "PowerShell(node -v)",
+      "PowerShell(npm -v)"
+    ]
+  }
+}
